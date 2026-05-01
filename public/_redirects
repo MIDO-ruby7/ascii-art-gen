@@ -1,0 +1,2 @@
+/api/* https://ascii-art-gen-worker.mintgreen7programming.workers.dev/api/:splat 200
+/* /index.html 200

@@ -1,0 +1,249 @@
+openapi: 3.1.0
+info:
+  title: ascii-art-gen API
+  version: 1.0.0
+  description: |
+    REST API for ASCII art (Cloudflare Worker + D1). Base path `/api/v1`.
+    Session auth uses HTTP-only cookie `session` (JWT) after `POST /auth/login`.
+servers:
+  - url: http://localhost:8787/api/v1
+    description: Local wrangler dev
+  - url: https://ascii-art-gen-worker.mintgreen7programming.workers.dev/api/v1
+    description: Production worker (example)
+tags:
+  - name: Arts
+  - name: Generations
+  - name: Auth
+  - name: Admin
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: session
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    ArtData:
+      type: object
+      required: [slug, name, width, height, fillWord, frames]
+      properties:
+        slug:
+          type: string
+          pattern: '^[a-z0-9-]+$'
+        name:
+          type: string
+        width:
+          type: integer
+        height:
+          type: integer
+        fillWord:
+          type: string
+        palette:
+          type: string
+          enum: [neon, rainbow, fire, matrix, synthwave]
+        playbackSpeed:
+          type: number
+          minimum: 0.25
+          maximum: 4
+        frames:
+          type: array
+          items:
+            type: object
+            required: [rows]
+            properties:
+              rows:
+                type: array
+                items:
+                  type: string
+              delay:
+                type: integer
+    ArtGalleryPreview:
+      type: object
+      required: [rows]
+      properties:
+        rows:
+          type: array
+          items:
+            type: string
+          description: First frame lines for static gallery thumbnails (capped server-side)
+    ArtListItem:
+      type: object
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        created_at: { type: string }
+        isPublic:
+          type: boolean
+        preview:
+          $ref: "#/components/schemas/ArtGalleryPreview"
+paths:
+  /arts:
+    get:
+      tags: [Arts]
+      summary: List public arts
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, default: 30, maximum: 100 }
+        - name: offset
+          in: query
+          schema: { type: integer, default: 0 }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ArtListItem"
+                  limit: { type: integer }
+                  offset: { type: integer }
+    post:
+      tags: [Arts]
+      summary: Create art (client-generated JSON)
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/ArtData"
+                - type: object
+                  properties:
+                    isPublic:
+                      type: boolean
+                      default: true
+      responses:
+        "201":
+          description: Created
+        "400":
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /arts/{slug}:
+    get:
+      tags: [Arts]
+      summary: Get art by slug
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: OK
+        "404":
+          description: Not found or private (non-owner)
+    patch:
+      tags: [Arts]
+      summary: Update art (owner only)
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isPublic: { type: boolean }
+                name: { type: string }
+                palette:
+                  type: string
+                  enum: [neon, rainbow, fire, matrix, synthwave]
+                playbackSpeed:
+                  type: number
+                frameDelayScale:
+                  type: number
+    delete:
+      tags: [Arts]
+      summary: Delete art (owner only)
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+  /arts/{slug}/script:
+    get:
+      tags: [Arts]
+      summary: Download terminal script (logged-in only; private = owner only)
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: JavaScript file
+        "401":
+          description: Not logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /me/arts:
+    get:
+      tags: [Arts]
+      summary: List current user's arts
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/ArtListItem"
+  /generations:
+    post:
+      tags: [Generations]
+      summary: AI generation from subject / optional image
+      responses:
+        "200":
+          description: Returns artData
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Exchange provider credential for session cookie
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Clear session
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Current user or null
+  /admin/config:
+    get:
+      tags: [Admin]
+      summary: Get AI config (HTTP Basic admin password)
+      security: []
+    put:
+      tags: [Admin]
+      summary: Update AI config

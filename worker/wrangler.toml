@@ -1,0 +1,14 @@
+name = "ascii-art-gen-worker"
+main = "src/index.ts"
+compatibility_date = "2025-04-30"
+compatibility_flags = ["nodejs_compat"]
+
+# API keys - set with: wrangler secret put ANTHROPIC_API_KEY
+# wrangler secret put OPENAI_API_KEY
+# wrangler secret put ADMIN_PASSWORD
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ascii-art-gen"
+database_id = "244f7a5d-8033-40f2-969c-0710b702eeb1"
+migrations_dir = "migrations"

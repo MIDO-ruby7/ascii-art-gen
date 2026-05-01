@@ -1,0 +1,168 @@
+{
+  "lang": {
+    "switch": "Language",
+    "en": "EN",
+    "ja": "JA"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "create": "Create",
+    "gallery": "Gallery",
+    "myArt": "My art"
+  },
+  "brand": {
+    "ascii": "ASCII",
+    "artGen": "ART GEN"
+  },
+  "common": {
+    "loading": "Loading…",
+    "ellipsis": "…",
+    "edit": "Edit",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "back": "← Back",
+    "backToCreate": "← Back to create",
+    "home": "← Home",
+    "public": "Public",
+    "private": "Private",
+    "unknownError": "Unknown error"
+  },
+  "home": {
+    "title": "Word-fill ASCII",
+    "subtitle": "Turn images into tiled text art, animate frames, export GIF, and run the same piece in your terminal.",
+    "progressFrame": "Processing frame {{current}} / {{total}}…",
+    "saving": "Saving…"
+  },
+  "gallery": {
+    "title": "Gallery",
+    "subtitle": "Public pieces from the community.",
+    "empty": "No public art yet.",
+    "loadMore": "Load more"
+  },
+  "myArt": {
+    "title": "My art",
+    "subtitle": "Everything you have saved while signed in.",
+    "promptSignIn": "Sign in to see your saved pieces.",
+    "empty": "No saved art yet.",
+    "signInRequired": "Sign in required"
+  },
+  "artView": {
+    "loadFailed": "Load failed",
+    "openGallery": "Open gallery",
+    "newArt": "← New art",
+    "paletteHint": "Palette and speed are preview-only unless you save from the editor.",
+    "shareTitle": "Share on X",
+    "shareStep1": "Download the GIF below.",
+    "shareStep2": "Open the post composer (draft includes the page link).",
+    "shareStep3": "Attach the GIF in X — the intent URL cannot upload media for you.",
+    "downloadGif": "Download GIF",
+    "buildingGif": "Building GIF…",
+    "openXComposer": "Open X composer",
+    "shareFootnote": "The composer only prefills text. You still add the GIF manually.",
+    "signInForScript": "Sign in to download the terminal script.",
+    "shareTweetText": "ASCII art: {{title}}\n\n{{url}}",
+    "gifFailed": "GIF export failed"
+  },
+  "artEdit": {
+    "pleaseSignIn": "Please sign in to edit.",
+    "backToArt": "← Back to art",
+    "backToViewer": "← Back to viewer",
+    "title": "Edit art",
+    "visiblePublic": "Visible in the public gallery",
+    "name": "Name",
+    "palette": "Palette",
+    "playbackSpeed": "Playback speed ({{speed}}×)",
+    "frameDelayScale": "Frame delay scale ({{scale}}×) — applies on save",
+    "frameDelayScaleHint": "— applies on save",
+    "saveChanges": "Save changes",
+    "delete": "Delete",
+    "saving": "…",
+    "confirmDelete": "Delete this art permanently?",
+    "notFound": "Not found or no access",
+    "notOwner": "Not owner",
+    "saveFailed": "Save failed",
+    "deleteFailed": "Delete failed"
+  },
+  "admin": {
+    "loginTitle": "Admin login",
+    "passwordPlaceholder": "Admin password",
+    "wrongPassword": "Wrong password",
+    "login": "Login",
+    "configTitle": "Admin · AI config",
+    "provider": "Provider",
+    "anthropic": "Anthropic (Claude)",
+    "openai": "OpenAI (GPT)",
+    "model": "Model",
+    "saved": "Saved!",
+    "saveError": "Error saving",
+    "save": "Save",
+    "saving": "Saving…"
+  },
+  "form": {
+    "subject": "Subject",
+    "subjectHint": "(character / motif)",
+    "subjectPlaceholder": "e.g. a cat, skyline, original character",
+    "fillWord": "Fill word",
+    "fillWordHint": "(text that shapes the art)",
+    "fillWordPlaceholder": "e.g. NEKO",
+    "fillWordCounter": "{{length}}/12 · auto uppercased",
+    "imagesLabel": "Images",
+    "imagesHint": "(GIFs expand to frames · multiple files OK · up to 8)",
+    "pickImages": "Click to choose images",
+    "multiHint": "Use multiple files for frame animation",
+    "invertHint": "(enable for white / bright silhouette on black)",
+    "savePrivateHint": "(hidden from gallery)",
+    "canvasSize": "Canvas size",
+    "extractingGif": "Extracting GIF frames…",
+    "generating": "Generating…",
+    "generate": "Generate",
+    "generateMulti": "Generate ({{count}} frames)",
+    "frameAlt": "Frame {{n}}",
+    "preset": {
+      "low": "Low (60×30)",
+      "mid": "Mid (100×50)",
+      "high": "High (140×70)",
+      "ultra": "Ultra (180×90)"
+    }
+  },
+  "install": {
+    "heading": "Install <1>{{name}}</1> in your terminal",
+    "step1a": "1. While signed in on this page,",
+    "step1b": "save the script",
+    "step1c": "(uses your browser session cookie).",
+    "curlHint1": "The ",
+    "curlHint2": "command does not send your browser cookie. Pasting the sample as-is returns ",
+    "curlHint3": ".",
+    "saveScript": "Save script ({{file}})",
+    "saving": "Saving…",
+    "step2a": "2. Move downloaded",
+    "step2b": "to",
+    "step2c": "(adjust the path if your browser saves elsewhere).",
+    "step3": "3. Run it",
+    "step4a": "4. (Optional) Register a short",
+    "step4alias": "alias",
+    "step4b": "— the example uses",
+    "step4c": "to run",
+    "step4d": "(the on-disk file stays",
+    "step4e": ").",
+    "aliasFootnoteA": "You can pick another short name. After",
+    "aliasFootnoteB": ", running",
+    "aliasFootnoteC": "executes the same script.",
+    "advanced": "Advanced: DevTools → Application → Cookies →",
+    "advanced2": "paste its value as",
+    "advanced3": "for curl.",
+    "errSession": "Session invalid. Sign in again and retry.",
+    "errSaveHttp": "Could not save (HTTP {{status}})",
+    "errJson": "The server returned an error. Private art is only available to the owner.",
+    "errSaveGeneric": "Save failed",
+    "cookieValuePlaceholder": "YOUR_SESSION_COOKIE_VALUE"
+  },
+  "asciiCanvas": {
+    "speed": "Speed",
+    "gifTiming": "(using original GIF timing)"
+  },
+  "auth": {
+    "signOut": "Sign out",
+    "signInFailed": "Sign-in failed"
+  }
+}

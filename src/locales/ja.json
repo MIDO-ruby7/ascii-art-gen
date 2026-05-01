@@ -1,0 +1,168 @@
+{
+  "lang": {
+    "switch": "言語",
+    "en": "EN",
+    "ja": "JA"
+  },
+  "nav": {
+    "main": "メインメニュー",
+    "create": "作成",
+    "gallery": "ギャラリー",
+    "myArt": "マイ作品"
+  },
+  "brand": {
+    "ascii": "ASCII",
+    "artGen": "ART GEN"
+  },
+  "common": {
+    "loading": "Loading…",
+    "ellipsis": "…",
+    "edit": "編集",
+    "copy": "copy",
+    "copied": "Copied!",
+    "back": "← 戻る",
+    "backToCreate": "← 作成へ戻る",
+    "home": "← ホーム",
+    "public": "公開",
+    "private": "非公開",
+    "unknownError": "不明なエラー"
+  },
+  "home": {
+    "title": "Word-fill ASCII",
+    "subtitle": "画像をタイリングされたテキストアートにし、フレームをアニメーション、GIF 書き出し、同じ作品をターミナルでも表示。",
+    "progressFrame": "フレーム処理中 {{current}} / {{total}}…",
+    "saving": "保存中…"
+  },
+  "gallery": {
+    "title": "ギャラリー",
+    "subtitle": "みんなの公開作品。",
+    "empty": "まだ公開作品がありません。",
+    "loadMore": "もっと見る"
+  },
+  "myArt": {
+    "title": "マイ作品",
+    "subtitle": "ログイン中に保存した作品一覧。",
+    "promptSignIn": "ログインすると保存した作品を表示できます。",
+    "empty": "作品がまだありません。",
+    "signInRequired": "ログインが必要です"
+  },
+  "artView": {
+    "loadFailed": "読み込みに失敗しました",
+    "openGallery": "ギャラリーを開く",
+    "newArt": "← 新規作成",
+    "paletteHint": "パレットと速度は編集画面で保存するまで反映されません（ここではプレビューのみ）。",
+    "shareTitle": "X でシェア",
+    "shareStep1": "下の「GIF をダウンロード」でファイルを保存する。",
+    "shareStep2": "「X で投稿を開く」で投稿画面を開く（文案とページ URL が入ります）。",
+    "shareStep3": "X では GIF を手動で添付する（Intent URL は画像をアップロードできません）。",
+    "downloadGif": "GIF をダウンロード",
+    "buildingGif": "GIF 生成中…",
+    "openXComposer": "X で投稿を開く",
+    "shareFootnote": "投稿画面には文章だけ入ります。GIF は必ず手動で添付してください。",
+    "signInForScript": "ターミナル用スクリプトをダウンロードするにはログインしてください。",
+    "shareTweetText": "ASCII art: {{title}}\n\n{{url}}",
+    "gifFailed": "GIF の書き出しに失敗しました"
+  },
+  "artEdit": {
+    "pleaseSignIn": "編集するにはログインしてください。",
+    "backToArt": "← 作品を表示",
+    "backToViewer": "← 表示に戻る",
+    "title": "作品を編集",
+    "visiblePublic": "公開ギャラリーに表示する",
+    "name": "名前",
+    "palette": "パレット",
+    "playbackSpeed": "再生速度 ({{speed}}×)",
+    "frameDelayScale": "フレーム間隔 ({{scale}}×) ― 保存時に反映",
+    "frameDelayScaleHint": "— 保存時に反映",
+    "saveChanges": "保存",
+    "delete": "削除",
+    "saving": "…",
+    "confirmDelete": "この作品を完全に削除しますか?",
+    "notFound": "見つからないかアクセスできません",
+    "notOwner": "オーナーではありません",
+    "saveFailed": "保存に失敗しました",
+    "deleteFailed": "削除に失敗しました"
+  },
+  "admin": {
+    "loginTitle": "管理者ログイン",
+    "passwordPlaceholder": "管理者パスワード",
+    "wrongPassword": "パスワードが違います",
+    "login": "ログイン",
+    "configTitle": "管理 · AI 設定",
+    "provider": "プロバイダー",
+    "anthropic": "Anthropic (Claude)",
+    "openai": "OpenAI (GPT)",
+    "model": "モデル",
+    "saved": "保存しました",
+    "saveError": "保存エラー",
+    "save": "保存",
+    "saving": "保存中…"
+  },
+  "form": {
+    "subject": "題材",
+    "subjectHint": "（キャラクター名など）",
+    "subjectPlaceholder": "例: 猫、街並み、オリジナル",
+    "fillWord": "埋め文字",
+    "fillWordHint": "（形を埋めるテキスト）",
+    "fillWordPlaceholder": "例: NEKO",
+    "fillWordCounter": "{{length}}/12 · 自動で大文字",
+    "imagesLabel": "画像アップロード",
+    "imagesHint": "（GIF は自動でフレーム展開 · 複数枚OK · 最大8枚）",
+    "pickImages": "クリックして画像を選択",
+    "multiHint": "複数選択でフレームアニメーション",
+    "invertHint": "（黒背景に白／明るいシルエットなら ON）",
+    "savePrivateHint": "（ギャラリーに出さない）",
+    "canvasSize": "キャンバスサイズ",
+    "extractingGif": "GIF からフレームを展開中…",
+    "generating": "生成中…",
+    "generate": "生成",
+    "generateMulti": "生成（{{count}} フレーム）",
+    "frameAlt": "フレーム {{n}}",
+    "preset": {
+      "low": "低 (60×30)",
+      "mid": "中 (100×50)",
+      "high": "高 (140×70)",
+      "ultra": "最高 (180×90)"
+    }
+  },
+  "install": {
+    "heading": "<1>{{name}}</1>をターミナルで使う",
+    "step1a": "1. このページでログインした状態から",
+    "step1b": "スクリプトを保存",
+    "step1c": "（ブラウザのセッション Cookie を使います）。",
+    "curlHint1": "ターミナルの ",
+    "curlHint2": " だけではログイン情報は送られません。コピーしたコマンドをそのまま使うと ",
+    "curlHint3": " になります。",
+    "saveScript": "スクリプトを保存（{{file}}）",
+    "saving": "保存中…",
+    "step2a": "2. ダウンロードした",
+    "step2b": "を",
+    "step2c": "へ移動（保存先が違う場合は読み替え）。",
+    "step3": "3. 実行",
+    "step4a": "4. （任意）シェルに",
+    "step4alias": "エイリアス",
+    "step4b": "を登録 — 例では",
+    "step4c": "で",
+    "step4d": "を呼び出します（実ファイル名は",
+    "step4e": "のまま）。",
+    "aliasFootnoteA": "は別の短い名前にしても構いません。",
+    "aliasFootnoteB": "後は",
+    "aliasFootnoteC": "だけで同じスクリプトが動きます。",
+    "advanced": "上級者向け: DevTools → Application → Cookies →",
+    "advanced2": "の値を",
+    "advanced3": "に入れて curl できます。",
+    "errSession": "セッションが無効です。再ログインしてからもう一度試してください。",
+    "errSaveHttp": "保存に失敗しました (HTTP {{status}})",
+    "errJson": "サーバーがエラー JSON を返しました。非公開作品はオーナーだけが取得できます。",
+    "errSaveGeneric": "保存に失敗しました",
+    "cookieValuePlaceholder": "ここにCookieの値"
+  },
+  "asciiCanvas": {
+    "speed": "速度",
+    "gifTiming": "（元GIFのタイミングで再生）"
+  },
+  "auth": {
+    "signOut": "ログアウト",
+    "signInFailed": "ログインに失敗しました"
+  }
+}

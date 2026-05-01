@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+}
+
+@layer utilities {
+  .text-glow-cyan {
+    text-shadow:
+      0 0 10px rgba(34, 211, 238, 0.55),
+      0 0 24px rgba(34, 211, 238, 0.25);
+  }
+
+  .bg-page {
+    background-color: #030308;
+    background-image: theme("backgroundImage.page-grid");
+    background-size:
+      24px 24px,
+      24px 24px,
+      100% 100%;
+    background-attachment: fixed;
+  }
+
+  .btn-neon-primary {
+    @apply inline-flex items-center justify-center rounded-lg border border-neon-cyan/60 bg-neon-cyan/15 px-4 py-2.5 font-mono text-sm font-semibold text-neon-cyan shadow-neon-sm transition-all duration-200;
+    @apply hover:border-neon-cyan hover:bg-neon-cyan/25 hover:shadow-neon disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-neon-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-gray-600 bg-gray-900/80 px-4 py-2.5 font-mono text-sm text-gray-200 transition-all duration-200;
+    @apply hover:border-neon-purple/50 hover:text-neon-purple hover:shadow-[0_0_12px_rgba(192,132,252,0.25)] disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-neon-danger {
+    @apply inline-flex items-center justify-center rounded-lg border border-red-500/50 bg-red-950/40 px-4 py-2.5 font-mono text-sm font-medium text-red-300 transition-all duration-200;
+    @apply hover:border-red-400 hover:bg-red-950/70 hover:shadow-[0_0_12px_rgba(248,113,113,0.25)] disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-neon-ghost {
+    @apply inline-flex items-center justify-center rounded-md border border-transparent px-3 py-1.5 font-mono text-xs text-gray-400 transition-all duration-200;
+    @apply hover:border-neon-cyan/30 hover:bg-neon-cyan/5 hover:text-neon-cyan;
+  }
+
+  .panel-neon {
+    @apply rounded-xl border border-neon-cyan/20 bg-gray-950/80 shadow-[inset_0_1px_0_rgba(34,211,238,0.08)] backdrop-blur-sm;
+  }
+}
